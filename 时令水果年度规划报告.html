@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>灵禾抖店 · 年度时令水果运营规划报告</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f5; color: #1a1a2e; font-size: 14px; line-height: 1.6; }
+  
+  .cover { background: linear-gradient(135deg, #1a5c1a 0%, #2d8a2d 50%, #1a5c1a 100%); color: white; padding: 80px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cover::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(ellipse, rgba(255,255,255,0.05) 0%, transparent 60%); }
+  .cover .badge { display: inline-block; background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3); padding: 6px 20px; border-radius: 20px; font-size: 12px; margin-bottom: 20px; letter-spacing: 2px; }
+  .cover h1 { font-size: 42px; font-weight: 700; margin-bottom: 16px; letter-spacing: 1px; }
+  .cover .subtitle { font-size: 18px; opacity: 0.85; margin-bottom: 8px; }
+  .cover .meta { font-size: 13px; opacity: 0.65; margin-top: 30px; }
+  .cover .emoji-bg { font-size: 120px; position: absolute; opacity: 0.08; right: 40px; top: 30px; }
+  
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+  
+  .section { background: white; border-radius: 16px; margin: 24px auto; max-width: 1100px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+  .section-header { padding: 28px 40px 20px; border-bottom: 1px solid #f0f0f0; display: flex; align-items: center; gap: 14px; }
+  .section-icon { font-size: 28px; }
+  .section-title { font-size: 20px; font-weight: 700; color: #1a1a2e; }
+  .section-body { padding: 30px 40px; }
+  
+  /* Summary cards */
+  .summary-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .summary-card { background: linear-gradient(135deg, #f8fff8, #f0f8f0); border: 1px solid #e0f0e0; border-radius: 12px; padding: 20px 16px; text-align: center; }
+  .summary-card .num { font-size: 32px; font-weight: 800; color: #2d8a2d; }
+  .summary-card .label { font-size: 12px; color: #666; margin-top: 4px; }
+  .summary-card.highlight { background: linear-gradient(135deg, #fff8e1, #fff3cd); border-color: #ffe0a0; }
+  .summary-card.highlight .num { color: #e67e22; }
+  
+  /* Executive summary */
+  .exec-intro { font-size: 15px; color: #444; line-height: 1.9; margin-bottom: 24px; }
+  .exec-intro p { margin-bottom: 12px; }
+  .exec-highlight { background: #f0f7ff; border-left: 4px solid #2196f3; border-radius: 0 8px 8px 0; padding: 16px 20px; margin: 16px 0; font-size: 14px; }
+  .exec-highlight strong { color: #1565c0; }
+  
+  /* Season tabs */
+  .season-tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  .season-tab { padding: 8px 18px; border-radius: 20px; font-size: 13px; font-weight: 600; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; background: #f5f5f5; color: #666; }
+  .season-tab.active { background: #1a5c1a; color: white; border-color: #1a5c1a; }
+  .season-tab:hover { border-color: #2d8a2d; }
+  
+  /* Season content */
+  .season-content { display: none; }
+  .season-content.active { display: block; }
+  
+  /* Month blocks */
+  .month-block { border: 1px solid #e8e8e8; border-radius: 12px; margin-bottom: 16px; overflow: hidden; }
+  .month-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, #fafafa, #f5f5f5); border-bottom: 1px solid #e8e8e8; }
+  .month-name { font-size: 16px; font-weight: 700; color: #1a1a2e; }
+  .month-tag { font-size: 11px; padding: 3px 10px; border-radius: 10px; font-weight: 600; }
+  .tag-spring { background: #e8f5e9; color: #2e7d32; }
+  .tag-summer { background: #fff3e0; color: #e65100; }
+  .tag-autumn { background: #fce4ec; color: #880e4f; }
+  .tag-winter { background: #e3f2fd; color: #1565c0; }
+  .month-body { padding: 16px 20px; }
+  
+  .prep-list, .launch-list { margin-bottom: 12px; }
+  .prep-list::before { content: '🔧 筹备期'; font-weight: 700; color: #e65100; font-size: 13px; display: block; margin-bottom: 6px; }
+  .launch-list::before { content: '🚀 当月上市'; font-weight: 700; color: #2e7d32; font-size: 13px; display: block; margin-bottom: 6px; }
+  .fruit-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .fruit-tag { padding: 4px 12px; border-radius: 14px; font-size: 12px; font-weight: 500; background: #f0f0f0; color: #333; }
+  .fruit-tag.hot { background: linear-gradient(135deg, #ff6b35, #f7931e); color: white; }
+  .fruit-tag.main { background: linear-gradient(135deg, #2d8a2d, #1a5c1a); color: white; }
+  .fruit-tag.new { background: linear-gradient(135deg, #9c27b0, #7b1fa2); color: white; }
+  .month-notes { font-size: 12px; color: #888; margin-top: 10px; padding-top: 10px; border-top: 1px dashed #eee; }
+  
+  /* Planning table */
+  .plan-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .plan-table thead { background: #1a5c1a; color: white; }
+  .plan-table thead th { padding: 12px 10px; font-weight: 600; text-align: left; white-space: nowrap; }
+  .plan-table tbody tr:nth-child(even) { background: #f9fbf9; }
+  .plan-table tbody tr:hover { background: #f0f7f0; }
+  .plan-table td { padding: 10px 10px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+  .plan-table td:first-child { font-weight: 700; color: #1a5c1a; white-space: nowrap; }
+  
+  .badge-hot { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; background: linear-gradient(135deg, #ff4444, #cc0000); color: white; font-weight: 700; }
+  .badge-high { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; background: linear-gradient(135deg, #ff8c00, #ff6600); color: white; font-weight: 700; }
+  .badge-mid { display: inline-block; padding: 2px 8px; border-radius: 8px; font-size: 11px; background: #4caf50; color: white; font-weight: 700; }
+  .badge-3m { background: #e65100; }
+  .badge-2m { background: #1565c0; }
+  .badge-1m { background: #6a1b9a; }
+  
+  /* Timeline */
+  .timeline { position: relative; padding-left: 30px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, #2d8a2d, #1a5c1a); }
+  .timeline-item { position: relative; margin-bottom: 20px; padding: 14px 18px; background: #fafafa; border: 1px solid #e8e8e8; border-radius: 10px; }
+  .timeline-item::before { content: ''; position: absolute; left: -24px; top: 18px; width: 10px; height: 10px; border-radius: 50%; background: #2d8a2d; border: 2px solid white; box-shadow: 0 0 0 2px #2d8a2d; }
+  .timeline-phase { font-size: 11px; font-weight: 700; color: #2d8a2d; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px; }
+  .timeline-title { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+  .timeline-desc { font-size: 12px; color: #666; }
+  .timeline-products { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+  .timeline-products .fruit-tag { font-size: 11px; padding: 2px 8px; }
+  
+  /* Phase columns */
+  .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .phase-card { border: 2px solid #e0e0e0; border-radius: 12px; padding: 20px; }
+  .phase-card.spring { border-color: #a5d6a7; background: #f1f8e9; }
+  .phase-card.summer { border-color: #ffcc80; background: #fff8e1; }
+  .phase-card.autumn { border-color: #f48fb1; background: #fce4ec; }
+  .phase-card.winter { border-color: #90caf9; background: #e3f2fd; }
+  .phase-card h4 { font-size: 15px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid currentColor; display: flex; align-items: center; gap: 8px; }
+  .phase-card.spring h4 { color: #2e7d32; border-color: #a5d6a7; }
+  .phase-card.summer h4 { color: #e65100; border-color: #ffcc80; }
+  .phase-card.autumn h4 { color: #880e4f; border-color: #f48fb1; }
+  .phase-card.winter h4 { color: #1565c0; border-color: #90caf9; }
+  .phase-products { list-style: none; }
+  .phase-products li { padding: 5px 0; font-size: 13px; border-bottom: 1px dashed #ddd; display: flex; justify-content: space-between; align-items: center; }
+  .phase-products li:last-child { border: none; }
+  .phase-products .pname { font-weight: 600; }
+  .phase-products .pmarket { font-size: 11px; color: #888; }
+  
+  /* Channel section */
+  .channel-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .channel-card { border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; text-align: center; }
+  .channel-icon { font-size: 36px; margin-bottom: 10px; }
+  .channel-title { font-size: 15px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+  .channel-desc { font-size: 12px; color: #666; line-height: 1.6; }
+  .channel-products { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; margin-top: 10px; }
+  .channel-products .fruit-tag { font-size: 11px; }
+  
+  /* Priority table */
+  .priority-table { width: 100%; border-collapse: collapse; }
+  .priority-table th { background: #f5f5f5; padding: 10px 12px; text-align: left; font-size: 12px; border-bottom: 2px solid #ddd; }
+  .priority-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; font-size: 12px; }
+  .priority-1 { background: #fff3e0; }
+  .priority-2 { background: #f3e5f5; }
+  .priority-3 { background: #e8f5e9; }
+  
+  /* Insight cards */
+  .insight-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .insight-card { background: #fafafa; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; }
+  .insight-card .icon { font-size: 24px; margin-bottom: 8px; }
+  .insight-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 8px; color: #1a1a2e; }
+  .insight-card p { font-size: 12px; color: #555; line-height: 1.7; }
+  .insight-card ul { font-size: 12px; color: #555; padding-left: 16px; margin-top: 6px; }
+  .insight-card ul li { margin-bottom: 3px; }
+  
+  /* Footer */
+  .footer { text-align: center; padding: 30px; color: #999; font-size: 12px; }
+
+  .page-break { page-break-after: always; }
+  
+  @media print {
+    body { background: white; }
+    .section { box-shadow: none; margin: 16px 0; }
+    .season-tab { cursor: default; }
+  }
+  
+  @media (max-width: 768px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); }
+    .phase-grid { grid-template-columns: 1fr; }
+    .channel-grid { grid-template-columns: 1fr; }
+    .insight-grid { grid-template-columns: 1fr; }
+    .section-body { padding: 20px; }
+    .section-header { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 封面 -->
+<div class="cover">
+  <div class="emoji-bg">🍊</div>
+  <div class="badge">抖音直播 · 达人分销 · 水果贸易</div>
+  <h1>年度时令水果运营规划报告</h1>
+  <div class="subtitle">基于蝉妈妈25个水果品类热度分析 · 2025-2026年度作战地图</div>
+  <div class="meta">数据周期：2025年4月 - 2026年4月（近366天）&nbsp;&nbsp;|&nbsp;&nbsp;覆盖25个核心品类&nbsp;&nbsp;|&nbsp;&nbsp;生成日期：2026年4月</div>
+</div>
+
+<!-- 执行摘要 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📊</span>
+    <h2 class="section-title">执行摘要</h2>
+  </div>
+  <div class="section-body">
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="num">25</div>
+        <div class="label">分析品类数量</div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="num">全年</div>
+        <div class="label">覆盖12个月无断档</div>
+      </div>
+      <div class="summary-card">
+        <div class="num">3个月</div>
+        <div class="label">核心品类建议提前量</div>
+      </div>
+      <div class="summary-card highlight">
+        <div class="num">6</div>
+        <div class="label">亿元级超级品类</div>
+      </div>
+    </div>
+    
+    <div class="exec-intro">
+      <p>本报告基于蝉妈妈平台25个水果品类的<strong>近366天热度数据</strong>（2025年4月-2026年4月），通过对各品类<strong>市场规模、销量走势、TOP商品首次发现时间</strong>的综合分析，输出年度时令水果运营清单与提前量规划。</p>
+      <div class="exec-highlight">
+        <strong>核心结论：</strong>25个品类中，<strong>沃柑、凤梨、芒果、柚子、哈密瓜、蓝莓、苹果、香蕉、猕猴桃、羊角蜜</strong>为第一梯队亿元级品类；全年可划分为<strong>4个战略阶段</strong>：春季蓄力（1-3月）、夏季爆发（4-7月）、秋季更替（8-10月）、冬季旺季（11-12月）。<strong>核心规律：6月热销的产品，需在3月启动筹备。</strong>
+      </div>
+      <p>从数据来看，所有品类的TOP商品首次发现时间（即市场开始热卖的时间）普遍<strong>早于热度峰值1-2个月</strong>，说明水果直播电商需要提前布局供给端。建议主力品类保持<strong>3个月</strong>的筹备窗口期，次要品类至少保留<strong>2个月</strong>筹备期。</p>
+    </div>
+  </div>
+</div>
+
+<!-- 四季作战地图 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🗺️</span>
+    <h2 class="section-title">四季作战地图 · 月度运营节奏</h2>
+  </div>
+  <div class="section-body">
+    <div class="season-tabs">
+      <div class="season-tab active" onclick="showSeason('spring')">🌸 春季（1-3月）</div>
+      <div class="season-tab" onclick="showSeason('summer')">☀️ 夏季（4-7月）</div>
+      <div class="season-tab" onclick="showSeason('autumn')">🍂 秋季（8-10月）</div>
+      <div class="season-tab" onclick="showSeason('winter')">❄️ 冬季（11-12月）</div>
+    </div>
+    
+    <div id="spring" class="season-content active">
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥇 1月</span>
+          <span class="month-tag tag-winter">冬季 · 蓄力期</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">榴莲系列</span>
+            <span class="fruit-tag">凤梨</span>
+            <span class="fruit-tag">枇杷</span>
+            <span class="fruit-tag">小蜜蜂甜瓜</span>
+            <span class="fruit-tag">哈密瓜</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag">椰皇</span>
+            <span class="fruit-tag main">热情果</span>
+          </div></div>
+          <div class="month-notes">📌 要点：年初是柑橘类（沃柑/脐橙）全年最旺销售期，同时也是春季爆品（枇杷/凤梨）的最佳筹备窗口。本月重点：①续推沃柑尾货②启动枇杷供应链对接③榴莲预售预热</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥈 2月</span>
+          <span class="month-tag tag-spring">春季 · 启动期</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">凤梨</span>
+            <span class="fruit-tag hot">芒果/金煌芒</span>
+            <span class="fruit-tag">小蜜蜂甜瓜</span>
+            <span class="fruit-tag">枇杷</span>
+            <span class="fruit-tag">哈密瓜</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag main">椰皇</span>
+            <span class="fruit-tag hot">热情果</span>
+            <span class="fruit-tag hot">羊角蜜</span>
+          </div></div>
+          <div class="month-notes">📌 要点：春节前后热带水果（椰皇/热情果）需求旺盛，甜瓜类（羊角蜜）开始上市。芒果/凤梨进入最后筹备阶段。达人预热应在本月启动。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥉 3月</span>
+          <span class="month-tag tag-spring">春季 · 爆发前夜</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">芒果/金煌芒</span>
+            <span class="fruit-tag hot">凤梨</span>
+            <span class="fruit-tag hot">枇杷</span>
+            <span class="fruit-tag">小蜜蜂甜瓜</span>
+            <span class="fruit-tag">荔枝</span>
+            <span class="fruit-tag">哈密瓜</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">凤梨（第一波）</span>
+            <span class="fruit-tag main">小蜜蜂甜瓜</span>
+            <span class="fruit-tag main">芒果（早熟品种）</span>
+            <span class="fruit-tag">枇杷</span>
+          </div></div>
+          <div class="month-notes">📌 要点：3月是全年最关键筹备月——6月热销的芒果/荔枝/枇杷必须本月全部锁定供应链。凤梨/小蜜蜂甜瓜正式开售。哈密瓜筹备在本月实质性启动。</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="summer" class="season-content">
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥇 4月</span>
+          <span class="month-tag tag-spring">春季 · 旺季开启</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">荔枝</span>
+            <span class="fruit-tag hot">哈密瓜</span>
+            <span class="fruit-tag hot">泰国榴莲</span>
+            <span class="fruit-tag">芒果</span>
+            <span class="fruit-tag">金煌芒</span>
+            <span class="fruit-tag">莲雾</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">枇杷</span>
+            <span class="fruit-tag main">凤梨（旺期）</span>
+            <span class="fruit-tag">小蜜蜂甜瓜</span>
+            <span class="fruit-tag">莲雾</span>
+            <span class="fruit-tag">玉菇甜瓜</span>
+          </div></div>
+          <div class="month-notes">📌 要点：枇杷/莲雾时令正盛，榴莲预售全面启动。荔枝即将在5月爆量，供应链锁单必须在本月完成。芒果进入旺销期，玉菇甜瓜开始试水。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥈 5月</span>
+          <span class="month-tag tag-summer">夏季 · 榴莲芒果季</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">哈密瓜</span>
+            <span class="fruit-tag hot">皇冠梨</span>
+            <span class="fruit-tag">柚子</span>
+            <span class="fruit-tag">苹果</span>
+            <span class="fruit-tag">香蕉</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">泰国榴莲</span>
+            <span class="fruit-tag hot main">冷冻榴莲肉</span>
+            <span class="fruit-tag hot main">荔枝</span>
+            <span class="fruit-tag main">芒果（旺期）</span>
+            <span class="fruit-tag">枇杷（尾期）</span>
+          </div></div>
+          <div class="month-notes">📌 要点：榴莲+荔枝+芒果三箭齐发，为全年最旺水果季。甜瓜类（小蜜蜂/玉菇）收尾。皇冠梨供应链锁定。柚子/苹果/香蕉开始进入筹备视野。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥉 6月</span>
+          <span class="month-tag tag-summer">夏季 · 年度峰值月</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">柚子</span>
+            <span class="fruit-tag hot">苹果</span>
+            <span class="fruit-tag hot">香蕉</span>
+            <span class="fruit-tag">猕猴桃</span>
+            <span class="fruit-tag">沃柑</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">芒果（持续旺销）</span>
+            <span class="fruit-tag hot main">哈密瓜</span>
+            <span class="fruit-tag hot main">金煌芒</span>
+            <span class="fruit-tag main">冷冻榴莲肉</span>
+            <span class="fruit-tag main">荔枝（峰值）</span>
+            <span class="fruit-tag">皇冠梨</span>
+          </div></div>
+          <div class="month-notes">📌 要点：6月是全年最旺月——芒果/哈密瓜/榴莲/荔枝四强争霸。本月核心任务：①确保夏季爆品稳定供给②9月爆品（柚子/苹果）供应链本月必须锁定。6月热销→3月筹备，这个规律本月验证。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🏅 7月</span>
+          <span class="month-tag tag-summer">夏季 · 盛夏旺季</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">柚子</span>
+            <span class="fruit-tag hot">猕猴桃</span>
+            <span class="fruit-tag hot">沃柑</span>
+            <span class="fruit-tag">脐橙</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">哈密瓜</span>
+            <span class="fruit-tag hot main">芒果（尾期）</span>
+            <span class="fruit-tag main">皇冠梨</span>
+            <span class="fruit-tag main">苹果（新季早熟）</span>
+          </div></div>
+          <div class="month-notes">📌 要点：瓜类（哈密瓜）继续领跑，皇冠梨/早熟苹果上市。芒果进入尾声。柚子/猕猴桃供应链锁定关键期。沃柑/脐橙的筹备应在本月实质性启动。</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="autumn" class="season-content">
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥇 8月</span>
+          <span class="month-tag tag-autumn">秋季 · 夏秋交替</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">猕猴桃</span>
+            <span class="fruit-tag hot">沃柑</span>
+            <span class="fruit-tag hot">脐橙</span>
+            <span class="fruit-tag hot">丑橘</span>
+            <span class="fruit-tag">蓝莓</span>
+            <span class="fruit-tag">玉菇甜瓜</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">柚子（新季）</span>
+            <span class="fruit-tag hot main">苹果</span>
+            <span class="fruit-tag main">香蕉</span>
+            <span class="fruit-tag">哈密瓜（尾期）</span>
+          </div></div>
+          <div class="month-notes">📌 要点：夏秋交替，柚子/苹果/香蕉新季全面启动。哈密瓜收尾。沃柑/脐橙/丑橘供应链本月锁定，冬季旺品筹备倒计时。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥈 9月</span>
+          <span class="month-tag tag-autumn">秋季 · 全面更替</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">沃柑</span>
+            <span class="fruit-tag hot">脐橙</span>
+            <span class="fruit-tag hot">丑橘</span>
+            <span class="fruit-tag">蓝莓</span>
+            <span class="fruit-tag">玉菇甜瓜</span>
+            <span class="fruit-tag">伦晚脐橙</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">柚子（旺期）</span>
+            <span class="fruit-tag main">猕猴桃</span>
+            <span class="fruit-tag main">苹果</span>
+            <span class="fruit-tag">香蕉</span>
+          </div></div>
+          <div class="month-notes">📌 要点：柚子进入全年最旺期，猕猴桃/苹果持续热销。丑橘/沃柑/脐橙/伦晚脐橙进入最终筹备阶段。蓝莓/玉菇甜瓜的达人预热应在本月启动。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥉 10月</span>
+          <span class="month-tag tag-autumn">秋季 · 柑橘前哨</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">沃柑</span>
+            <span class="fruit-tag hot">脐橙</span>
+            <span class="fruit-tag hot">丑橘</span>
+            <span class="fruit-tag hot">伦晚脐橙</span>
+            <span class="fruit-tag">蓝莓</span>
+            <span class="fruit-tag">玉菇甜瓜</span>
+            <span class="fruit-tag">凤梨</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">柚子（旺期）</span>
+            <span class="fruit-tag main">猕猴桃</span>
+            <span class="fruit-tag main">苹果</span>
+            <span class="fruit-tag">丑橘（早熟）</span>
+          </div></div>
+          <div class="month-notes">📌 要点：秋季最后一个月，柑橘类全面上市。蓝莓/玉菇甜瓜/金煌芒正式开售。11月柑橘大爆发，本月需完成全部柑橘品的达人预热。</div>
+        </div>
+      </div>
+    </div>
+    
+    <div id="winter" class="season-content">
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥇 11月</span>
+          <span class="month-tag tag-winter">冬季 · 旺季序章</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag hot">凤梨</span>
+            <span class="fruit-tag">榴莲系列</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">沃柑</span>
+            <span class="fruit-tag hot main">脐橙</span>
+            <span class="fruit-tag hot main">丑橘</span>
+            <span class="fruit-tag main">猕猴桃</span>
+            <span class="fruit-tag main">蓝莓</span>
+            <span class="fruit-tag main">玉菇甜瓜</span>
+          </div></div>
+          <div class="month-notes">📌 要点：全年最旺销售季（11月-次年2月）正式开启！柑橘类全面爆发，蓝莓/玉菇甜瓜正式进入销售旺季。凤梨全年持续有货，第二波高峰来临。</div>
+        </div>
+      </div>
+      
+      <div class="month-block">
+        <div class="month-header">
+          <span class="month-name">🥈 12月</span>
+          <span class="month-tag tag-winter">冬季 · 年度最强旺季</span>
+        </div>
+        <div class="month-body">
+          <div class="prep-list"><div class="fruit-tags">
+            <span class="fruit-tag">凤梨</span>
+            <span class="fruit-tag">榴莲系列</span>
+            <span class="fruit-tag">枇杷</span>
+          </div></div>
+          <div class="launch-list"><div class="fruit-tags">
+            <span class="fruit-tag hot main">沃柑（峰值）</span>
+            <span class="fruit-tag hot main">伦晚脐橙</span>
+            <span class="fruit-tag hot main">蓝莓</span>
+            <span class="fruit-tag hot main">玉菇甜瓜</span>
+            <span class="fruit-tag hot main">哈密瓜（冬批）</span>
+            <span class="fruit-tag main">金煌芒</span>
+            <span class="fruit-tag main">脐橙</span>
+          </div></div>
+          <div class="month-notes">📌 要点：礼品需求爆发！沃柑/伦晚脐橙/蓝莓/玉菇甜瓜四强争霸。泰国榴莲出现第二波热销（春节备礼）。凤梨持续稳定。本月是全年GMV最高月份，库存和达人对接需提前完成。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 核心品类提前量规划表 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📋</span>
+    <h2 class="section-title">核心品类提前量规划表</h2>
+  </div>
+  <div class="section-body">
+    <p style="font-size:13px; color:#888; margin-bottom:16px;">说明：表格按"热销月"排序，提前量基于蝉妈妈TOP商品首次发现时间综合推算。热度指数综合考虑搜索指数与销量规模。</p>
+    <div style="overflow-x:auto;">
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>品类</th>
+          <th>年度热销月</th>
+          <th>供应筹备期</th>
+          <th>达人预热期</th>
+          <th>建议提前量</th>
+          <th>热度等级</th>
+          <th>市场规模</th>
+          <th>主力渠道</th>
+          <th>核心策略</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>沃柑</td>
+          <td>11月 - 次年3月</td>
+          <td>8-9月</td>
+          <td>9-10月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>广西武鸣产地背书，9.9元/5斤引流</td>
+        </tr>
+        <tr>
+          <td>凤梨</td>
+          <td>3-7月</td>
+          <td>12-2月</td>
+          <td>2-3月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>海南产地直发，抖音话题营销</td>
+        </tr>
+        <tr>
+          <td>芒果/金煌芒</td>
+          <td>3-7月</td>
+          <td>1-3月</td>
+          <td>2-3月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>四川/海南产地，多规格SKU布局</td>
+        </tr>
+        <tr>
+          <td>蓝莓</td>
+          <td>12-4月</td>
+          <td>9-10月</td>
+          <td>10-11月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>云南/贵州产地，高客单价年货礼盒</td>
+        </tr>
+        <tr>
+          <td>哈密瓜</td>
+          <td>6-9月</td>
+          <td>3-4月</td>
+          <td>4-5月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>新疆/海南产地，头茬瓜溢价策略</td>
+        </tr>
+        <tr>
+          <td>泰国榴莲</td>
+          <td>5-6月 / 12月</td>
+          <td>1-3月 / 9-10月</td>
+          <td>3-4月 / 10-11月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>2500-5000万/年</td>
+          <td>直播为主</td>
+          <td>整果+冷冻肉双线，进口溯源背书</td>
+        </tr>
+        <tr>
+          <td>冷冻榴莲肉</td>
+          <td>全年多波次</td>
+          <td>1-3月</td>
+          <td>2-3月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>泰国丹嫩沙多产区，规格差异化</td>
+        </tr>
+        <tr>
+          <td>柚子</td>
+          <td>8-10月</td>
+          <td>5-6月</td>
+          <td>6-7月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>福建平和/漳州产地，红心/白心双品</td>
+        </tr>
+        <tr>
+          <td>苹果</td>
+          <td>8-12月</td>
+          <td>5-6月</td>
+          <td>6-7月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>洛川/烟台产地，大规格礼盒装</td>
+        </tr>
+        <tr>
+          <td>香蕉</td>
+          <td>8-11月</td>
+          <td>5-6月</td>
+          <td>6-7月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+商品卡</td>
+          <td>广西高山芭蕉，自然熟无药水</td>
+        </tr>
+        <tr>
+          <td>猕猴桃</td>
+          <td>9-12月</td>
+          <td>6-7月</td>
+          <td>7-8月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>陕西眉县/四川产地，奇异果品类延伸</td>
+        </tr>
+        <tr>
+          <td>羊角蜜</td>
+          <td>2-5月</td>
+          <td>11-12月</td>
+          <td>12-1月</td>
+          <td><span class="badge-high badge-2m">2-3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>山东潍坊产地，早熟上市抢占先机</td>
+        </tr>
+        <tr>
+          <td>脐橙</td>
+          <td>11-3月</td>
+          <td>8-9月</td>
+          <td>9-10月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>赣南脐橙背书，9.9元引流</td>
+        </tr>
+        <tr>
+          <td>丑橘</td>
+          <td>11-4月</td>
+          <td>8-9月</td>
+          <td>9-10月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-hot">极热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>不知火品类，春季延长销售窗口</td>
+        </tr>
+        <tr>
+          <td>玉菇甜瓜</td>
+          <td>12-4月</td>
+          <td>9-10月</td>
+          <td>10-11月</td>
+          <td><span class="badge-high badge-2m">2-3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>海南/山东双产区，冰淇淋口感营销</td>
+        </tr>
+        <tr>
+          <td>伦晚脐橙</td>
+          <td>12-4月</td>
+          <td>9-10月</td>
+          <td>10-11月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>晚熟品种，春季差异化竞争</td>
+        </tr>
+        <tr>
+          <td>小蜜蜂甜瓜</td>
+          <td>3-6月</td>
+          <td>1-2月</td>
+          <td>2-3月</td>
+          <td><span class="badge-high badge-2m">2个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>7500万-1亿/年</td>
+          <td>直播为主</td>
+          <td>山东/海南产地，早春尝鲜定位</td>
+        </tr>
+        <tr>
+          <td>枇杷</td>
+          <td>3-5月</td>
+          <td>1-2月</td>
+          <td>2-3月</td>
+          <td><span class="badge-high badge-2m">2个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>四川攀枝花/福建产地，孕妇水果定位</td>
+        </tr>
+        <tr>
+          <td>荔枝</td>
+          <td>5-7月</td>
+          <td>2-3月</td>
+          <td>3-4月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>妃子笑/糯米糍多品种，冷链锁鲜</td>
+        </tr>
+        <tr>
+          <td>椰皇</td>
+          <td>2-5月 / 10-12月</td>
+          <td>12-1月 / 8-9月</td>
+          <td>1-2月 / 9-10月</td>
+          <td><span class="badge-high badge-2m">2个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>泰国丹嫩沙多产区，全年两波操作</td>
+        </tr>
+        <tr>
+          <td>热情果</td>
+          <td>2-5月 / 11-3月</td>
+          <td>11-12月 / 8-9月</td>
+          <td>12-1月 / 9-10月</td>
+          <td><span class="badge-high badge-2m">2个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播为主</td>
+          <td>小众品类差异化，适合垂直达人</td>
+        </tr>
+        <tr>
+          <td>皇冠梨</td>
+          <td>7-9月</td>
+          <td>4-5月</td>
+          <td>5-6月</td>
+          <td><span class="badge-high badge-2m">2-3个月</span></td>
+          <td><span class="badge-mid">中高</span></td>
+          <td>5000-7500万/年</td>
+          <td>直播为主</td>
+          <td>河北/山东产地，夏日清热定位</td>
+        </tr>
+        <tr>
+          <td>莲雾</td>
+          <td>4-6月</td>
+          <td>1-2月</td>
+          <td>2-3月</td>
+          <td><span class="badge-high badge-2m">2个月</span></td>
+          <td><span class="badge-mid">中高</span></td>
+          <td>5000-7500万/年</td>
+          <td>直播+视频</td>
+          <td>海南/福建产地，小众高端路线</td>
+        </tr>
+        <tr>
+          <td>金煌芒</td>
+          <td>3-7月 / 12月</td>
+          <td>1-3月 / 9-10月</td>
+          <td>2-3月 / 10-11月</td>
+          <td><span class="badge-hot badge-3m">3个月</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>视频+直播</td>
+          <td>海南/四川产地，大果规格溢价</td>
+        </tr>
+        <tr>
+          <td>人参果</td>
+          <td>全年稳定</td>
+          <td>随时筹备</td>
+          <td>日常维护</td>
+          <td><span class="badge-mid">日常</span></td>
+          <td><span class="badge-high">高热</span></td>
+          <td>1亿+/年</td>
+          <td>直播+视频</td>
+          <td>云南产地，稳定全年现金流</td>
+        </tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</div>
+
+<!-- 四大战略阶段 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🎯</span>
+    <h2 class="section-title">四大战略阶段 · 作战重心</h2>
+  </div>
+  <div class="section-body">
+    <div class="phase-grid">
+      <div class="phase-card spring">
+        <h4>🌸 第一阶段：春季蓄力期（1-3月）</h4>
+        <ul class="phase-products">
+          <li><span class="pname">凤梨</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">芒果/金煌芒</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">枇杷</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">小蜜蜂甜瓜</span><span class="pmarket">高热/7500万</span></li>
+          <li><span class="pname">羊角蜜</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">荔枝</span><span class="pmarket">高热/1亿+</span></li>
+        </ul>
+        <div style="margin-top:12px; font-size:12px; color:#555; line-height:1.7;">
+          <strong>核心任务：</strong>完成6月爆品（芒果/荔枝/枇杷）供应链100%锁定。椰皇/羊角蜜春节档冲量。芒果3月开售。<br>
+          <strong>预算配比：</strong>春季品30% | 冬季品延续20% | 达人预热30% | 运营储备20%
+        </div>
+      </div>
+      
+      <div class="phase-card summer">
+        <h4>☀️ 第二阶段：夏季爆发期（4-7月）</h4>
+        <ul class="phase-products">
+          <li><span class="pname">泰国榴莲</span><span class="pmarket">极热/2500万</span></li>
+          <li><span class="pname">冷冻榴莲肉</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">芒果/金煌芒</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">哈密瓜</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">荔枝</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">皇冠梨</span><span class="pmarket">中高/5000万</span></li>
+          <li><span class="pname">苹果</span><span class="pmarket">极热/1亿+</span></li>
+        </ul>
+        <div style="margin-top:12px; font-size:12px; color:#555; line-height:1.7;">
+          <strong>核心任务：</strong>全年GMV最高季节！榴莲+芒果+哈密瓜三线并进。5月榴莲季全面爆发，6月达全年峰值。柚子供应链本月锁定。<br>
+          <strong>预算配比：</strong>夏季爆品50% | 秋季预热20% | 达人大场15% | 仓储扩量15%
+        </div>
+      </div>
+      
+      <div class="phase-card autumn">
+        <h4>🍂 第三阶段：秋季更替期（8-10月）</h4>
+        <ul class="phase-products">
+          <li><span class="pname">柚子</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">猕猴桃</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">苹果</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">香蕉</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">丑橘</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">沃柑</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">脐橙</span><span class="pmarket">高热/1亿+</span></li>
+        </ul>
+        <div style="margin-top:12px; font-size:12px; color:#555; line-height:1.7;">
+          <strong>核心任务：</strong>夏秋品类切换。柚子/苹果/香蕉新季全面启动。柑橘类（沃柑/脐橙/丑橘）供应链最终锁定。蓝莓/玉菇甜瓜11月预热启动。<br>
+          <strong>预算配比：</strong>秋品40% | 柑橘筹备30% | 达人结构优化20% | 冬季预热10%
+        </div>
+      </div>
+      
+      <div class="phase-card winter">
+        <h4>❄️ 第四阶段：冬季旺季期（11-12月）</h4>
+        <ul class="phase-products">
+          <li><span class="pname">沃柑</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">蓝莓</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">玉菇甜瓜</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">伦晚脐橙</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">脐橙</span><span class="pmarket">高热/1亿+</span></li>
+          <li><span class="pname">丑橘</span><span class="pmarket">极热/1亿+</span></li>
+          <li><span class="pname">泰国榴莲</span><span class="pmarket">极热（春节礼）</span></li>
+        </ul>
+        <div style="margin-top:12px; font-size:12px; color:#555; line-height:1.7;">
+          <strong>核心任务：</strong>全年最高ROI季节！礼品需求爆发，柑橘+蓝莓+玉菇甜瓜三线冲量。泰国榴莲第二波（春节礼赠）。年货节大场集中投放。<br>
+          <strong>预算配比：</strong>旺季品60% | 年货节大场20% | 冷链仓储15% | 次年春季预埋5%
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 达人渠道策略 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">🎙️</span>
+    <h2 class="section-title">渠道策略 · 达人分销路径</h2>
+  </div>
+  <div class="section-body">
+    <div class="channel-grid">
+      <div class="channel-card">
+        <div class="channel-icon">📺</div>
+        <div class="channel-title">直播渠道（首选）</div>
+        <div class="channel-desc">高客单、强体验品类首选。榴莲/椰皇/羊角蜜直播转化率远高于视频。</div>
+        <div class="channel-products">
+          <span class="fruit-tag hot">榴莲</span>
+          <span class="fruit-tag hot">椰皇</span>
+          <span class="fruit-tag hot">羊角蜜</span>
+          <span class="fruit-tag main">哈密瓜</span>
+          <span class="fruit-tag main">芒果</span>
+          <span class="fruit-tag main">沃柑</span>
+          <span class="fruit-tag">玉菇甜瓜</span>
+          <span class="fruit-tag">蓝莓</span>
+          <span class="fruit-tag">伦晚脐橙</span>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🎬</div>
+        <div class="channel-title">短视频渠道（引流）</div>
+        <div class="channel-desc">品宣+种草+长尾流量。芒果/凤梨/苹果等视觉冲击强的品类短视频爆发力大。</div>
+        <div class="channel-products">
+          <span class="fruit-tag hot">芒果</span>
+          <span class="fruit-tag hot">凤梨</span>
+          <span class="fruit-tag hot">苹果</span>
+          <span class="fruit-tag main">枇杷</span>
+          <span class="fruit-tag main">柚子</span>
+          <span class="fruit-tag main">猕猴桃</span>
+          <span class="fruit-tag">丑橘</span>
+          <span class="fruit-tag">玉菇甜瓜</span>
+          <span class="fruit-tag">蓝莓</span>
+        </div>
+      </div>
+      <div class="channel-card">
+        <div class="channel-icon">🛒</div>
+        <div class="channel-title">商品卡渠道（常青）</div>
+        <div class="channel-desc">全年稳定出单，9.9元引流转化的主力渠道。苹果/香蕉/凤梨商品卡占比超15%。</div>
+        <div class="channel-products">
+          <span class="fruit-tag hot">香蕉</span>
+          <span class="fruit-tag hot">凤梨</span>
+          <span class="fruit-tag hot">苹果</span>
+          <span class="fruit-tag main">沃柑</span>
+          <span class="fruit-tag main">芒果</span>
+          <span class="fruit-tag">人参果</span>
+          <span class="fruit-tag">椰皇</span>
+          <span class="fruit-tag">柚子</span>
+        </div>
+      </div>
+    </div>
+    
+    <div style="margin-top:24px; background:#f8fff8; border:1px solid #c8e6c9; border-radius:10px; padding:20px;">
+      <h4 style="font-size:14px; color:#2e7d32; margin-bottom:12px;">📌 达人分层运营策略</h4>
+      <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px; font-size:12px;">
+        <div>
+          <div style="font-weight:700; color:#1a5c1a; margin-bottom:6px;">头部达人（100万+粉）</div>
+          <div style="color:#555; line-height:1.7;">用于大场活动、品牌曝光。重点品类：榴莲、芒果、蓝莓、沃柑。提前2个月建联，提供专属佣金+限量货源。</div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:#1a5c1a; margin-bottom:6px;">腰部达人（10-100万粉）</div>
+          <div style="color:#555; line-height:1.7;">主力带货引擎。覆盖所有亿元级品类。重点培育农产品垂类、水果直播型达人。高佣金+稳定货源锁定长期合作。</div>
+        </div>
+        <div>
+          <div style="font-weight:700; color:#1a5c1a; margin-bottom:6px;">尾部达人（1-10万粉）</div>
+          <div style="color:#555; line-height:1.7;">长尾流量+自然搜索流量补充。适合小众品类（莲雾/热情果/人参果）。批量建联+素材包赋能，降低达人运营成本。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 运营建议 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">💡</span>
+    <h2 class="section-title">核心洞察与运营建议</h2>
+  </div>
+  <div class="section-body">
+    <div class="insight-grid">
+      <div class="insight-card">
+        <div class="icon">🔥</div>
+        <h4>热点提前量核心规律</h4>
+        <p>基于25个品类的TOP商品首次发现时间分析，热度峰值普遍<strong>晚于商品首发1-2个月</strong>，意味着消费者需求在商家供货后才真正爆发。</p>
+        <ul>
+          <li>6月热销（芒果/荔枝）→ 3月锁供应链</li>
+          <li>9月热销（柚子）→ 6月锁定</li>
+          <li>12月热销（沃柑/蓝莓）→ 9月锁定</li>
+        </ul>
+      </div>
+      <div class="insight-card">
+        <div class="icon">🎯</div>
+        <h4>亿元级超级品类（优先布局）</h4>
+        <p>以下6个品类年度销售额超1亿，搜索指数高，市场教育成熟，是达人分销的最佳选择：</p>
+        <ul>
+          <li><strong>沃柑</strong>（搜索9.2w）— 全年热销，11月-3月最旺</li>
+          <li><strong>凤梨</strong>（搜索57.2w）— 3-7月超长旺季</li>
+          <li><strong>芒果</strong>（搜索88.7w）— 全年最强搜索量</li>
+          <li><strong>苹果</strong>（搜索1273.5w）— 全年最高搜索量</li>
+          <li><strong>蓝莓</strong>（搜索156.7w）— 高客单年货首选</li>
+          <li><strong>香蕉</strong>（搜索77.7w）— 全年稳定基础盘</li>
+        </ul>
+      </div>
+      <div class="insight-card">
+        <div class="icon">⏰</div>
+        <h4>全年无断档品类组合</h4>
+        <p>建议用以下组合实现全年12个月均有主推品：</p>
+        <ul>
+          <li>1-3月：椰皇/羊角蜜/凤梨/小蜜蜂甜瓜</li>
+          <li>3-6月：芒果/枇杷/荔枝/羊角蜜</li>
+          <li>5-8月：榴莲/芒果/哈密瓜</li>
+          <li>8-11月：柚子/苹果/猕猴桃/香蕉</li>
+          <li>11-3月：沃柑/蓝莓/玉菇甜瓜/伦晚脐橙</li>
+        </ul>
+      </div>
+      <div class="insight-card">
+        <div class="icon">💰</div>
+        <h4>价格带策略建议</h4>
+        <p>数据显示，<strong>10-50元价格带</strong>是所有品类的绝对主力区间（销量100万+），但竞争也最激烈。</p>
+        <ul>
+          <li>引流款：0-10元（5斤装9.9元）— 获客利器</li>
+          <li>主力款：10-50元（5-9斤装29.9-39.9元）— 利润核心</li>
+          <li>溢价款：50-100元（礼盒/大果规格）— 节日档冲GMV</li>
+        </ul>
+      </div>
+      <div class="insight-card">
+        <div class="icon">🏭</div>
+        <h4>供应链核心产地建议</h4>
+        <p>基于TOP商品来源地分析，各品类的核心供应地：</p>
+        <ul>
+          <li>沃柑/脐橙/伦晚脐橙：<strong>广西武鸣</strong></li>
+          <li>芒果/金煌芒：<strong>四川攀枝花</strong>、<strong>海南</strong></li>
+          <li>凤梨：<strong>海南</strong></li>
+          <li>哈密瓜：<strong>新疆</strong>、<strong>海南</strong></li>
+          <li>榴莲：<strong>泰国（丹嫩沙多产区）</strong></li>
+          <li>枇杷：<strong>四川攀枝花</strong>、<strong>福建</strong></li>
+          <li>蓝莓：<strong>云南</strong>、<strong>贵州</strong></li>
+          <li>柚子：<strong>福建平和/漳州</strong></li>
+        </ul>
+      </div>
+      <div class="insight-card">
+        <div class="icon">📱</div>
+        <h4>内容营销关键词</h4>
+        <p>基于爆款视频分析，以下关键词在抖音效果显著：</p>
+        <ul>
+          <li>产地类：<strong>产地直发</strong>、<strong>果园直发</strong>、<strong>当季新鲜</strong></li>
+          <li>品质类：<strong>皮薄多汁</strong>、<strong>香甜多汁</strong>、<strong>现摘现发</span></li>
+          <li>功效类：<strong>孕妇水果</strong>、<strong>老树</strong>、<strong>头茬</strong></li>
+          <li>价格类：<strong>9.9元</strong>、<strong>5斤装</strong>、<strong>整箱</strong></li>
+          <li>体验类：<strong>冰淇淋口感</strong>、<strong>一年就一季</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 12个月作战时间轴 -->
+<div class="section">
+  <div class="section-header">
+    <span class="section-icon">📅</span>
+    <h2 class="section-title">年度作战时间轴（精简版）</h2>
+  </div>
+  <div class="section-body">
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-phase">第1阶段 · 1-2月</div>
+        <div class="timeline-title">🌸 春季爆品筹备冲刺</div>
+        <div class="timeline-desc">核心任务：芒果/凤梨/枇杷供应链100%锁定；椰皇/羊角蜜春节冲量</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot">芒果</span>
+          <span class="fruit-tag hot">凤梨</span>
+          <span class="fruit-tag hot">枇杷</span>
+          <span class="fruit-tag">椰皇</span>
+          <span class="fruit-tag">羊角蜜</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">第2阶段 · 3-4月</div>
+        <div class="timeline-title">🌸 春季开季 + 榴莲预售</div>
+        <div class="timeline-desc">核心任务：凤梨/枇杷正式开售；荔枝供应链锁定；榴莲预售全面启动；达人预热</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot main">凤梨</span>
+          <span class="fruit-tag hot main">枇杷</span>
+          <span class="fruit-tag main">小蜜蜂甜瓜</span>
+          <span class="fruit-tag">榴莲</span>
+          <span class="fruit-tag">荔枝</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">第3阶段 · 5-6月</div>
+        <div class="timeline-title">☀️ 全年最强旺季</div>
+        <div class="timeline-desc">核心任务：榴莲+芒果+哈密瓜+荔枝四强争霸；柚子/苹果供应链锁定；达人资源集中投放</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot main">榴莲</span>
+          <span class="fruit-tag hot main">芒果</span>
+          <span class="fruit-tag hot main">哈密瓜</span>
+          <span class="fruit-tag hot main">荔枝</span>
+          <span class="fruit-tag">柚子</span>
+          <span class="fruit-tag">苹果</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">第4阶段 · 7-8月</div>
+        <div class="timeline-title">☀️ 夏季收尾 · 秋季切换</div>
+        <div class="timeline-desc">核心任务：哈密瓜持续旺销；柚子/苹果/香蕉新季上市；沃柑/脐橙筹备倒计时</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot main">哈密瓜</span>
+          <span class="fruit-tag hot main">柚子</span>
+          <span class="fruit-tag main">苹果</span>
+          <span class="fruit-tag main">香蕉</span>
+          <span class="fruit-tag">沃柑</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">第5阶段 · 9-10月</div>
+        <div class="timeline-title">🍂 柑橘全面启动</div>
+        <div class="timeline-desc">核心任务：柑橘类全面上市；蓝莓/玉菇甜瓜预售启动；沃柑/脐橙/丑橘达人预热</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot main">柚子</span>
+          <span class="fruit-tag hot main">猕猴桃</span>
+          <span class="fruit-tag main">沃柑</span>
+          <span class="fruit-tag main">脐橙</span>
+          <span class="fruit-tag">丑橘</span>
+          <span class="fruit-tag">蓝莓</span>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-phase">第6阶段 · 11-12月</div>
+        <div class="timeline-title">❄️ 年度最强旺季 · 年货节</div>
+        <div class="timeline-desc">核心任务：沃柑/蓝莓/玉菇甜瓜/伦晚脐橙四线冲量；年货礼盒大场；泰国榴莲春节档</div>
+        <div class="timeline-products">
+          <span class="fruit-tag hot main">沃柑</span>
+          <span class="fruit-tag hot main">蓝莓</span>
+          <span class="fruit-tag hot main">玉菇甜瓜</span>
+          <span class="fruit-tag hot main">伦晚脐橙</span>
+          <span class="fruit-tag">榴莲</span>
+          <span class="fruit-tag">丑橘</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 免责声明 -->
+<div class="footer">
+  <p>本报告基于蝉妈妈平台公开数据（2025年4月-2026年4月）分析生成，数据仅供参考</p>
+  <p>报告生成工具：灵禾抖店 · AI运营分析 &nbsp;|&nbsp; 2026年4月</p>
+</div>
+
+<script>
+function showSeason(season) {
+  document.querySelectorAll('.season-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.season-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById(season).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>
